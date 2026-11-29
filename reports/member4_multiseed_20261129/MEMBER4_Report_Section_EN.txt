@@ -1,0 +1,16 @@
+Photometric robustness and transfer to glass scenes
+
+We tested whether mild changes in lighting during training help a model segment transparent objects when image appearance changes. A is the baseline. C applies one brightness, contrast or gamma change with probability 0.5 after resizing, using a factor sampled from [0.8, 1.2]. B adds boundary supervision to A. D combines it with C's augmentation (boundary radius 2, loss weight 0.1). The four-way seed-42 experiment found a mean perturbed IoU gain of 0.1766 percentage points (pp) for C over A and 0.0180 pp for D over B.
+
+In supplementary runs completed on 28 November 2026, we repeated A, C and D with seeds 43 and 44. Within each seed the models shared the same initial common parameters, training split (4,959 images) and budget (30 epochs, 18,600 updates). We selected the best epoch using foreground IoU on the 995 validation images. Each checkpoint saw the same 4,428 Trans10K test images under clean input and 12 independent brightness, contrast and gamma conditions. For each seed, we pooled pixel counts per condition and averaged the 12 perturbed IoUs equally. Drop is clean IoU minus this average. For transfer, A and D used the same 813 frozen GSD test records, with a fixed threshold of 0.5 and no GSD tuning.
+
+Foreground IoU across seeds 42, 43 and 44 (mean and sample standard deviation). Scores are percentages, drop is in percentage points.
+
+Model | Clean | Perturbed | Drop | GSD
+A | 87.569 +/- 0.115 | 86.910 +/- 0.110 | 0.659 +/- 0.007 | 68.180 +/- 0.046
+C | 87.513 +/- 0.047 | 86.958 +/- 0.028 | 0.555 +/- 0.022 | n/a
+D | 87.527 +/- 0.053 | 86.962 +/- 0.048 | 0.565 +/- 0.006 | 67.958 +/- 0.316
+
+C lost less IoU under perturbation than A in all three runs. Its average drop was 0.1042 pp smaller. Its clean score also started 0.0560 pp lower on average, leaving a gain of just 0.0483 pp after perturbation. The paired gains were +0.1766, +0.0192 and -0.0510 pp for seeds 42, 43 and 44. The baseline itself lost only 0.659 pp under these tests. These observations explain how consistently smaller drops can coexist with small, variable differences in final scores.
+
+On GSD, D averaged 67.958% IoU and A averaged 68.180%. D minus A was -0.1545, +0.0564 and -0.5696 pp across the three seeds (mean -0.2226 pp). GSD emphasizes glass surfaces in new scenes. Training on brightness, contrast and gamma changes covers only some of the differences between datasets. D also changes boundary supervision, so this comparison cannot identify which component accounted for the transfer result. Three seeds support a descriptive comparison. B has only its original seed-42 run, and historical training hardware differed across models.
