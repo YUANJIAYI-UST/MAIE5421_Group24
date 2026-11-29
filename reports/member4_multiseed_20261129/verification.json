@@ -1,0 +1,1 @@
+{"B_multiseed":false,"limitations":["Three seeds only. Historical seed42 training hardware differs from new runs.","No test-based seed or parameter selection."],"models":["A","C","D"],"passed":true,"seed42_preserved":true,"seeds":[42,43,44],"statistical_significance_claimed":false}

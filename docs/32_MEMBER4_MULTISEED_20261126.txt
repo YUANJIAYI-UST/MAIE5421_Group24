@@ -1,0 +1,54 @@
+成员4 A/C/D 多种子补充实验
+授权日期：2026-11-26；已有11月25日截止时间已过，不倒填实验日期。
+
+范围
+保留seed42的正式结果；新增A/C/D各seed43、44，共6次独立训练。
+每组4959训练图、995验证图，512输入、batch8、BF16、30轮、18600次更新。
+每轮按完整验证集前景IoU选最佳权重，同分保留较早轮。
+所有新模型评估4428张测试图的clean+12独立扰动。
+新A/D另评估冻结GSD的813条记录；不在GSD训练或调阈值。
+B仍为seed42，不声称四模型都完成多种子。结果无论好坏全部保留。
+
+运行入口
+配置：configs/member4_multiseed_20261126/
+完整运行根目录：runs/member4_multiseed_20261126/
+固定来源和旧结果哈希：plan.json；源文件快照：source_snapshot/
+回归结果：tests.log / tests.xml
+短试跑：pilot/；检查结果：pilot_report.json
+实时状态：state.json
+每条命令的日志：logs/
+正式队列顺序：A43训练及评估 → C43 → D43 → A44 → C44 → D44。
+每组训练保存best.pt、last.pt、config.json、environment.json、pip_freeze.txt、history.jsonl。
+评估按25张图片分块，结果在各组的test/及适用时gsd/内。
+
+查看状态（在仓库根目录的PowerShell中运行）
+Get-Content runs/member4_multiseed_20261126/state.json
+读取其中log路径的最后几行，可看训练batch/验证进度。
+训练history.jsonl每轮更新一次，包含损失、验证、步数、耗时和显存。
+
+启动/恢复入口（仅在原进程已经退出之后使用，不要重复启动）
+.\.venv\Scripts\python.exe -X utf8 -u -B scripts/member4_multiseed.py run
+队列会核验冻结文件，完成的训练直接复用；中断训练从最近完整轮次恢复到新train_XX目录。
+评估通过--resume核验并复用完整分块。初始化、代码或配置不一致会停止，不自动改预算。
+没有有效检查点或日志不完整时停止排查，不能把残缺记录冒充完整训练。
+
+运行期间
+保持电脑接电，避免合盖、休眠、重启或其他重GPU任务。
+队列已设置系统防空闲睡眠，但不能阻止合盖、关机或系统强制更新。
+不要修改transparent_seg、冻结配置、运行脚本或切换Git版本；PPT和报告草稿可继续编辑。
+本轮不合并PR，不覆盖原seed42、正式交付包或用户修改的PPT。
+
+完成后的验收
+state.json为complete；summary/verification.json通过。
+summary/individual_seeds.csv：每个seed的原始指标。
+summary/mean_std.csv：三个seed均值和样本标准差。
+summary/paired_differences.csv：各seed配对的C-A和D-A差值，以及差值均值/标准差。
+指标按原协议累计像素计算IoU/F1，Boundary IoU逐图平均。
+全部条件的ID、分块哈希及汇总会重新检查。
+三种子依然很少，不自动声称显著性；旧seed42训练环境与新增本机运行存在差异，须披露。
+
+耗时
+既往本机C完整训练加验证约2.45小时；一个模型完整13条件评估约2.07小时。
+六组训练与评估约27小时基础工作量，含准备、汇总和余量预计30—36小时；以实际日志为准。
+
+2026-11-29 交付：三种子训练与全量评估已完成。最新版成员4报告（TXT/LaTeX）、中文说明、结果表和 Release 哈希见 reports/member4_multiseed_20261129/。
