@@ -1,0 +1,18 @@
+{
+  "split": "test",
+  "archive": "test.zip",
+  "archive_sha256": "514d3788091058e41ad226a9d3a99ca29523150403f9e5a1efc99b23e1bd88bb",
+  "zip_crc_check": "passed for every file member",
+  "data_files_extracted": 8856,
+  "data_bytes": 4257070396,
+  "extensions": {
+    ".jpg": 4428,
+    ".png": 4428
+  },
+  "metadata_excluded": [
+    "test/.DS_Store",
+    "__MACOSX/test/._.DS_Store"
+  ],
+  "data_exclusions": [],
+  "official_split_preserved": true
+}

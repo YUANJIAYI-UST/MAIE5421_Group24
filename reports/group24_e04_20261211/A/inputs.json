@@ -1,0 +1,84 @@
+{
+  "model": "A",
+  "mode": "public releases on clean runner",
+  "downloaded_assets": [
+    {
+      "name": "dataset_assets.json",
+      "url": "https://github.com/YUANJIAYI-UST/MAIE5421_Group24/releases/download/trans10k-course-data-20261114/dataset_assets.json",
+      "bytes": 5229,
+      "sha256": "7672cee2e9293dd21a3398819f435c4bd8a59f6ab33589cedace511fc07dffd9"
+    },
+    {
+      "name": "test.zip.part001",
+      "url": "https://github.com/YUANJIAYI-UST/MAIE5421_Group24/releases/download/trans10k-course-data-20261114/test.zip.part001",
+      "bytes": 536870912,
+      "sha256": "511ecddbfcee9422c7fea98baa445c39b37af50eabd7a4f083774f0695020b60"
+    },
+    {
+      "name": "test.zip.part002",
+      "url": "https://github.com/YUANJIAYI-UST/MAIE5421_Group24/releases/download/trans10k-course-data-20261114/test.zip.part002",
+      "bytes": 536870912,
+      "sha256": "fad72c5440327b61d4ff4bd86ecfc1da5aabc82b69d372a86212675f7b42293c"
+    },
+    {
+      "name": "test.zip.part003",
+      "url": "https://github.com/YUANJIAYI-UST/MAIE5421_Group24/releases/download/trans10k-course-data-20261114/test.zip.part003",
+      "bytes": 536870912,
+      "sha256": "38e174deaf678cb0245c3753aec803adb8ed6f1c919ef8146ffa7bce0f527ac4"
+    },
+    {
+      "name": "test.zip.part004",
+      "url": "https://github.com/YUANJIAYI-UST/MAIE5421_Group24/releases/download/trans10k-course-data-20261114/test.zip.part004",
+      "bytes": 536870912,
+      "sha256": "6b64f304f9eb278477f2b93281eea73da4608989711b7503ae18f3c242b89013"
+    },
+    {
+      "name": "test.zip.part005",
+      "url": "https://github.com/YUANJIAYI-UST/MAIE5421_Group24/releases/download/trans10k-course-data-20261114/test.zip.part005",
+      "bytes": 536870912,
+      "sha256": "eae02a0883d08f6f55c6610ac4aba680ed0caa7516e1862218cb909101b3952b"
+    },
+    {
+      "name": "test.zip.part006",
+      "url": "https://github.com/YUANJIAYI-UST/MAIE5421_Group24/releases/download/trans10k-course-data-20261114/test.zip.part006",
+      "bytes": 536870912,
+      "sha256": "8e00b9f63a5dfc8081999a44bfae5356f665eef247b7c9556b64c8fe68c2c03b"
+    },
+    {
+      "name": "test.zip.part007",
+      "url": "https://github.com/YUANJIAYI-UST/MAIE5421_Group24/releases/download/trans10k-course-data-20261114/test.zip.part007",
+      "bytes": 536870912,
+      "sha256": "a0da89c9450877abbbd6b4b9816c6a64507bc29df0ae15d7afa027072a8ea0dc"
+    },
+    {
+      "name": "test.zip.part008",
+      "url": "https://github.com/YUANJIAYI-UST/MAIE5421_Group24/releases/download/trans10k-course-data-20261114/test.zip.part008",
+      "bytes": 239316497,
+      "sha256": "9c64d7201e19c9d8611b133ff64a213acc2519ade81e7ac2776bd7fcc5ce3087"
+    },
+    {
+      "name": "Member1_Final_D01_D02_D03_20261029.zip",
+      "url": "https://github.com/YUANJIAYI-UST/MAIE5421_Group24/releases/download/trans10k-course-data-20261114/Member1_Final_D01_D02_D03_20261029.zip",
+      "bytes": 35786279,
+      "sha256": "b67ba5f5b8c3eccb3b65fe184af78bbf8febfddb6a9dafaf0f65fcef7a3521ba"
+    },
+    {
+      "name": "Trans10K_v2_category_masks_3445e93.zip",
+      "url": "https://github.com/YUANJIAYI-UST/MAIE5421_Group24/releases/download/trans10k-course-data-20261114/Trans10K_v2_category_masks_3445e93.zip",
+      "bytes": 101731420,
+      "sha256": "ce1f0a06a8886a221604c55a42916fd9b176d099c59769855d537faef2c95754"
+    },
+    {
+      "name": "E03_A_best.pt",
+      "url": "https://github.com/YUANJIAYI-UST/MAIE5421_Group24/releases/download/group24-e03-20261118/E03_A_best.pt",
+      "bytes": 44850699,
+      "sha256": "a2de25f110caf3d10b48642e30bb33646dadb186b33997ca137612d6855c0f9a"
+    }
+  ],
+  "test_zip": {
+    "bytes": 3997412881,
+    "sha256": "514d3788091058e41ad226a9d3a99ca29523150403f9e5a1efc99b23e1bd88bb"
+  },
+  "v2_test_masks": 4428,
+  "checkpoint": "E03_A_best.pt"
+}

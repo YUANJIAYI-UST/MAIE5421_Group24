@@ -1,0 +1,101 @@
+{
+  "model": "A",
+  "passed": false,
+  "images": {
+    "all": 4428,
+    "seen": 2935,
+    "heldout": 1493
+  },
+  "score_tolerance_percentage_points": 0.01,
+  "original_identity": {
+    "ablation": "A",
+    "boundary_backend": "opencv",
+    "checkpoint_sha256": "a2de25f110caf3d10b48642e30bb33646dadb186b33997ca137612d6855c0f9a",
+    "epoch": 29,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "manifests": {
+      "test": "08d3e715f87586378d146bc4644f10a9bd4eb5b035d45d650b5e4d150c69a839",
+      "test_heldout": "df1187245aa50f2bd52accfdc71d2a25d173f87a2c7769c0a67a2a00390c3d49",
+      "test_seen": "7ff632c7f86b427e871f4fea94b0bec755affc743072bd3fcb44434879492c35",
+      "train": "73bda9250625d74eebcc6c2bb21b35652e5c84c1435591dc0776a62422549ce6",
+      "validation": "77841abe665891f53a3c11e652abcdd85d6fc6986a618dc14969c4c35ad8da6f"
+    },
+    "opencv": "4.12.0",
+    "precision": "float32",
+    "script": "c52188a7656c7ca3f524323d4ce8914ee8dc6c7f4d0896bbada6445310037183",
+    "source": {
+      "commit": "b27c05aee368abe8070c2147678faa204f4a9559",
+      "files": {
+        "transparent_seg/__init__.py": "706ba6a2cb91730ef3b375c4f10b2c0b5412affa87aef5228bb01935105eb570",
+        "transparent_seg/cache.py": "ba3698a5088da3c135b6741170254c3314960fcda635dfd955ff7117f8cab1e0",
+        "transparent_seg/checkpoint.py": "764937cb2acf5254cf7fab560d27ffebd1aedcaa7545c3749f0a4b6364a16dc5",
+        "transparent_seg/data.py": "a1499c32ad15b5c4aed43b21cef4b5a25a700cd1e3de4382caa03eb4f786c59e",
+        "transparent_seg/data_v2.py": "8fd12d95f7fa2863f404c0a43dd48b814e2732a6edb90b8d416497a6b611fe11",
+        "transparent_seg/evaluate.py": "5ae02b69d70410fdc7e2370e49b1e27b2755ce493fb9c17b6434fea2093031ed",
+        "transparent_seg/evaluate_resumable.py": "b1e6650b7dd3c5c29b79cc946f4578aa0db2462516b4cf3b7010c9d28bed0610",
+        "transparent_seg/losses.py": "dabd7f46e52c9ef0c7ebf277b57259a2452ceeb3558749a0d5c3fd9e0ced2ef6",
+        "transparent_seg/metrics.py": "6b2948b41ea009a008a8fdd4242270f5e9555fa6cb5473f2f5a277c04c1faeda",
+        "transparent_seg/model.py": "8d989733294ef7c7e5a53c44d5885da66c23459101e9f6d9be233f783b2e73a6",
+        "transparent_seg/near_duplicates.py": "1ac3cc7d08c9e10fa2188f710c4ba1e7e191162fe8fbbfcf4fb95a392271dd7e",
+        "transparent_seg/predict.py": "9fdfae39cd24dd0167882801636058656d2aeb7ebcdb05ebe499a749b8831a08",
+        "transparent_seg/prepare.py": "e4a70cea1ca96b016b423d6ee7b7cef00deb7f331030ec4085dce2389c881795",
+        "transparent_seg/prepare_final.py": "53120a4de8185a3a8ca9af000a4de9eaa06d32870a4b51014b89ea42b4099597",
+        "transparent_seg/prepare_holdout.py": "86206085ce7bfc3f48dfd4868c3cbaeb67af43268c53857be9d8da87ea00deb7",
+        "transparent_seg/prepare_reviewed.py": "a042b65d6cfb4e72797a85b9ea709c814e3df8e0f67441a18b7eb15819c7d995",
+        "transparent_seg/protocol.py": "8b6cf61d4dfb718468ac34f2c0ab3e880333c1a28d02addec7260a67bf684725",
+        "transparent_seg/train.py": "78978f3a41d89367e805ea43d49c67145cd5e7390c85573fa02bdf21fea269a1"
+      }
+    },
+    "threshold": 0.5,
+    "torch": "2.7.1+cu128"
+  },
+  "independent_identity": {
+    "ablation": "A",
+    "boundary_backend": "opencv",
+    "checkpoint_sha256": "a2de25f110caf3d10b48642e30bb33646dadb186b33997ca137612d6855c0f9a",
+    "device": "cpu",
+    "epoch": 29,
+    "gpu": null,
+    "manifests": {
+      "test": "08d3e715f87586378d146bc4644f10a9bd4eb5b035d45d650b5e4d150c69a839",
+      "test_heldout": "df1187245aa50f2bd52accfdc71d2a25d173f87a2c7769c0a67a2a00390c3d49",
+      "test_seen": "7ff632c7f86b427e871f4fea94b0bec755affc743072bd3fcb44434879492c35",
+      "train": "73bda9250625d74eebcc6c2bb21b35652e5c84c1435591dc0776a62422549ce6",
+      "validation": "77841abe665891f53a3c11e652abcdd85d6fc6986a618dc14969c4c35ad8da6f"
+    },
+    "opencv": "4.12.0",
+    "precision": "float32",
+    "script": "fbc73b997e53fc27b448f48ab391edbf0fd1127eb544459ed7afe8bf46670cb7",
+    "source": {
+      "commit": "2c22dbd9f77770a3d7436d3fa38e2279c1e12e43",
+      "files": {
+        "transparent_seg/__init__.py": "706ba6a2cb91730ef3b375c4f10b2c0b5412affa87aef5228bb01935105eb570",
+        "transparent_seg/cache.py": "ba3698a5088da3c135b6741170254c3314960fcda635dfd955ff7117f8cab1e0",
+        "transparent_seg/checkpoint.py": "764937cb2acf5254cf7fab560d27ffebd1aedcaa7545c3749f0a4b6364a16dc5",
+        "transparent_seg/data.py": "a1499c32ad15b5c4aed43b21cef4b5a25a700cd1e3de4382caa03eb4f786c59e",
+        "transparent_seg/data_v2.py": "8fd12d95f7fa2863f404c0a43dd48b814e2732a6edb90b8d416497a6b611fe11",
+        "transparent_seg/evaluate.py": "5ae02b69d70410fdc7e2370e49b1e27b2755ce493fb9c17b6434fea2093031ed",
+        "transparent_seg/evaluate_resumable.py": "b1e6650b7dd3c5c29b79cc946f4578aa0db2462516b4cf3b7010c9d28bed0610",
+        "transparent_seg/losses.py": "dabd7f46e52c9ef0c7ebf277b57259a2452ceeb3558749a0d5c3fd9e0ced2ef6",
+        "transparent_seg/metrics.py": "6b2948b41ea009a008a8fdd4242270f5e9555fa6cb5473f2f5a277c04c1faeda",
+        "transparent_seg/model.py": "8d989733294ef7c7e5a53c44d5885da66c23459101e9f6d9be233f783b2e73a6",
+        "transparent_seg/near_duplicates.py": "1ac3cc7d08c9e10fa2188f710c4ba1e7e191162fe8fbbfcf4fb95a392271dd7e",
+        "transparent_seg/predict.py": "9fdfae39cd24dd0167882801636058656d2aeb7ebcdb05ebe499a749b8831a08",
+        "transparent_seg/prepare.py": "e4a70cea1ca96b016b423d6ee7b7cef00deb7f331030ec4085dce2389c881795",
+        "transparent_seg/prepare_final.py": "53120a4de8185a3a8ca9af000a4de9eaa06d32870a4b51014b89ea42b4099597",
+        "transparent_seg/prepare_holdout.py": "86206085ce7bfc3f48dfd4868c3cbaeb67af43268c53857be9d8da87ea00deb7",
+        "transparent_seg/prepare_reviewed.py": "a042b65d6cfb4e72797a85b9ea709c814e3df8e0f67441a18b7eb15819c7d995",
+        "transparent_seg/protocol.py": "8b6cf61d4dfb718468ac34f2c0ab3e880333c1a28d02addec7260a67bf684725",
+        "transparent_seg/train.py": "78978f3a41d89367e805ea43d49c67145cd5e7390c85573fa02bdf21fea269a1"
+      }
+    },
+    "threshold": 0.5,
+    "torch": "2.7.1+cpu"
+  },
+  "reference_result_sha256": "d0d6b245a333c19dde4162144afd90f2b81cd29e1a5e275028750202b56d0efd",
+  "images_with_changed_v1_confusion_counts": 4238,
+  "images_with_changed_v2_hits": 3871,
+  "max_per_image_boundary_delta_percentage_points": 1.8755727302870784,
+  "max_aggregate_delta_percentage_points": 0.055314833594544144,
+  "comparisons": 45
+}

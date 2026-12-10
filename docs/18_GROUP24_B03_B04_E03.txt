@@ -52,3 +52,7 @@ Completed artifacts
   for results, limitations, qualitative cases, and links via the report directory.
 - Main B/D release: https://github.com/YUANJIAYI-UST/MAIE5421_Group24/releases/tag/group24-b03-b04-20261118
 - Isolated A/D release: https://github.com/YUANJIAYI-UST/MAIE5421_Group24/releases/tag/group24-e03-20261118
+- E04 independent CPU inference: reports/group24_e04_20261211/README.md.
+  Both isolated models reproduced the primary E03 scores within 0.01 percentage point.
+  One supplementary recall exceeded that threshold: isolated A, Eyeglass in held-out images.
+  The record preserves the original acceptance threshold and both full per-image exports.

@@ -1,0 +1,175 @@
+{
+  "id": 48588429097,
+  "name": "Group 24 E04 independent E03 reproduction",
+  "html_url": "https://github.com/YUANJIAYI-UST/MAIE5421_Group24/actions/runs/48588429097",
+  "head_sha": "2c22dbd9f77770a3d7436d3fa38e2279c1e12e43",
+  "run_attempt": 1,
+  "status": "completed",
+  "run_started_at": "2026-12-10T16:06:02Z",
+  "updated_at": "2026-12-10T17:30:03Z",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 149301286400,
+      "name": "Reproduce isolated D on independent Linux CPU",
+      "html_url": "https://github.com/YUANJIAYI-UST/MAIE5421_Group24/actions/runs/48588429097/job/149301286400",
+      "conclusion": "success",
+      "started_at": "2026-12-10T16:06:05Z",
+      "completed_at": "2026-12-10T17:29:59Z",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_name": "GitHub Actions 1000000057",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned inference environment",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch and verify published checkpoint and test assets",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record runner and package versions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run original-resolution inference on all 4428 test images",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify membership, recompute scores, and compare to E03",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save reproducibility evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 149301287068,
+      "name": "Reproduce isolated A on independent Linux CPU",
+      "html_url": "https://github.com/YUANJIAYI-UST/MAIE5421_Group24/actions/runs/48588429097/job/149301287068",
+      "conclusion": "failure",
+      "started_at": "2026-12-10T16:06:05Z",
+      "completed_at": "2026-12-10T17:01:33Z",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_name": "GitHub Actions 1000000058",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned inference environment",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch and verify published checkpoint and test assets",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record runner and package versions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run original-resolution inference on all 4428 test images",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify membership, recompute scores, and compare to E03",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Save reproducibility evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "group24-e04-A",
+      "id": 16431041139,
+      "sha256": "sha256:58968ffc9e670c26ea39fabf951efa6d42e904fafe943f8f908c80804f0270e2",
+      "bytes": 356056
+    },
+    {
+      "name": "group24-e04-D",
+      "id": 16431669079,
+      "sha256": "sha256:8f780b74409e35efcb880a90b135baef7d28091071c9fc388e3dbf00ea7744fc",
+      "bytes": 355997
+    }
+  ]
+}
