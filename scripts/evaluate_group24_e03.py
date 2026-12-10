@@ -61,13 +61,13 @@ def memberships():
 
 
 @torch.inference_mode()
-def evaluate(checkpoint, output, backend):
+def evaluate(checkpoint, output, backend, device='cuda'):
     meta, root, groups = memberships()
     torch.set_num_threads(4)
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
     torch.use_deterministic_algorithms(True)
-    model, ckpt = load_checkpoint(checkpoint, 'cuda')
+    model, ckpt = load_checkpoint(checkpoint, device)
     config = ckpt['config']
     ablation = config['ablation']
     if (ablation not in {'A', 'D'} or config.get('data_protocol_id') != 'member1_final_20261029_d03'
@@ -77,17 +77,18 @@ def evaluate(checkpoint, output, backend):
     erode = erosion_backend(backend)
     identity = {'checkpoint_sha256': sha256_file(checkpoint), 'manifests': FROZEN,
                 'ablation': ablation, 'epoch': ckpt['epoch'], 'threshold': 0.5, 'precision': 'float32',
-                'gpu': torch.cuda.get_device_name(0), 'torch': str(torch.__version__),
+                'device': device, 'gpu': torch.cuda.get_device_name(0) if device == 'cuda' else None,
+                'torch': str(torch.__version__),
                 'boundary_backend': backend, 'source': code_identity(), 'script': sha256_file(Path(__file__))}
     if erode:
         import cv2
         identity['opencv'] = cv2.__version__
     output.mkdir(parents=True, exist_ok=True)
     with exclusive_run(output):
-        run_chunks(model, config['size'], meta, root, groups, output, identity, erode)
+        run_chunks(model, config['size'], meta, root, groups, output, identity, erode, device)
 
 
-def run_chunks(model, size, meta, root, groups, output, identity, erode):
+def run_chunks(model, size, meta, root, groups, output, identity, erode, device):
     receipt = output / 'identity.json'
     if receipt.exists() and json.loads(receipt.read_text(encoding='utf-8')) != identity:
         raise ValueError('Resume identity differs')
@@ -108,7 +109,7 @@ def run_chunks(model, size, meta, root, groups, output, identity, erode):
                 raise ValueError(f'Invalid saved evaluation chunk {path}')
         else:
             body = {'identity': digest(identity), 'rows': [evaluate_image(
-                model, size, meta, root, sample, erode) for sample in members]}
+                model, size, meta, root, sample, erode, device) for sample in members]}
             atomic_json(path, {'body': body, 'sha256': digest(body)})
         for row in body['rows']:
             subset = 'heldout' if row['id'] in groups['heldout'] else 'seen'
@@ -138,7 +139,7 @@ def run_chunks(model, size, meta, root, groups, output, identity, erode):
                                         'category_recall': {g: m.compute() for g, m in categories.items()}})
 
 
-def evaluate_image(model, size, meta, root, sample, erode):
+def evaluate_image(model, size, meta, root, sample, erode, device='cuda'):
     with Image.open(verified_bytes(root, sample, 'image')) as im:
         image = im.convert('RGB')
     target, valid = decode_mask(verified_bytes(root, sample, 'mask'), meta['encoding'], meta['void_values'])
@@ -148,7 +149,7 @@ def evaluate_image(model, size, meta, root, sample, erode):
         labels, unknown = category_array(im, meta['category_encoding'])
     if unknown:
         raise ValueError(f'Unexpected category code for {sample["id"]}')
-    logits = model(image_tensor(image, size)[None].cuda())['logits']
+    logits = model(image_tensor(image, size)[None].to(device))['logits']
     pred = interpolate(logits.float(), target.shape, mode='bilinear', align_corners=False)
     pred = (pred[0, 0].sigmoid() >= 0.5).cpu().numpy()
     orientation = sample['v2_to_v1_orientation']
@@ -167,5 +168,6 @@ if __name__ == '__main__':
     parser.add_argument('--checkpoint', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--boundary-backend', choices=('scipy', 'opencv'), default='scipy')
+    parser.add_argument('--device', choices=('cuda', 'cpu'), default='cuda')
     args = parser.parse_args()
-    evaluate(args.checkpoint, args.output, args.boundary_backend)
+    evaluate(args.checkpoint, args.output, args.boundary_backend, args.device)
